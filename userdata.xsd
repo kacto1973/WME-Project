@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Wurzelelement: entspricht dem Array der in localStorage gespeicherten Umfrageeinträge -->
+  <xs:element name="hoennUmfrageDaten">
+    <xs:complexType>
+      <xs:sequence>
+        <!-- Verschachtelung: jeder Eintrag kapselt Zeitstempel, Trainerdaten, Fortschritt und optionale Notiz -->
+        <xs:element name="eintrag" type="UmfrageEintragTyp" minOccurs="0" maxOccurs="unbounded" />
+      </xs:sequence>
+      <!-- Attribut als Metadatum für die Region -->
+      <xs:attribute name="region" type="xs:string" fixed="Hoenn" use="optional" />
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Komplexer Typ für einen vollständigen Formulardatensatz -->
+  <xs:complexType name="UmfrageEintragTyp">
+    <xs:sequence>
+      <!-- Pflichtfeld: Zeitstempel der Speicherung (new Date().toISOString()) -->
+      <xs:element name="gespeichertAm" type="xs:dateTime" />
+
+      <!-- Verschachtelter komplexer Typ: Textfeld (trainerName) und Auswahlliste (starterWahl) -->
+      <xs:element name="trainer" type="TrainerDatenTyp" />
+
+      <!-- Verschachtelter komplexer Typ: Ganzzahl (ordenAnzahl), Dezimalzahl (bewertungPunkte) und Wahrheitswert (ligaGeschafft) -->
+      <xs:element name="fortschritt" type="FortschrittDatenTyp" />
+
+      <!-- Optionales Feld (minOccurs="0"): entspricht lieblingsort im Formular -->
+      <xs:element name="lieblingsort" type="NichtLeererTextTyp" minOccurs="0" />
+    </xs:sequence>
+
+    <!-- Pflichtattribut: eindeutige ID des Eintrags -->
+    <xs:attribute name="id" type="xs:ID" use="required" />
+  </xs:complexType>
+
+  <!-- Verschachtelter komplexer Typ für die Identität und Starterwahl -->
+  <xs:complexType name="TrainerDatenTyp">
+    <xs:sequence>
+      <xs:element name="trainerName" type="NichtLeererTextTyp" />
+      <xs:element name="starterWahl" type="StarterAuswahlTyp" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Verschachtelter komplexer Typ für numerische und boolesche Werte -->
+  <xs:complexType name="FortschrittDatenTyp">
+    <xs:sequence>
+      <xs:element name="ordenAnzahl" type="OrdenBereichTyp" />
+      <xs:element name="bewertungPunkte" type="BewertungBereichTyp" />
+      <xs:element name="ligaGeschafft" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Einfache Typen mit Wertebereichs- bzw. Auswahleinschränkungen (restriction) -->
+  <xs:simpleType name="NichtLeererTextTyp">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1" />
+      <xs:whiteSpace value="collapse" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="StarterAuswahlTyp">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Geckarbor" />
+      <xs:enumeration value="Flemmli" />
+      <xs:enumeration value="Hydropi" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="OrdenBereichTyp">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="0" />
+      <xs:maxInclusive value="8" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="BewertungBereichTyp">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="1.0" />
+      <xs:maxInclusive value="10.0" />
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

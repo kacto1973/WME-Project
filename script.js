@@ -1,4 +1,4 @@
-// SPA-Navigation, DOM-Karten und Statuswert-Diagramm für Hoenn-Legenden
+// SPA-Navigation, DOM-Karten, Statuswert-Diagramm und clientseitige Umfrage (Web Storage)
 document.addEventListener("DOMContentLoaded", () => {
   const starterDaten = [
     {
@@ -180,6 +180,199 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Clientseitige Speicherung & Auswertung der Hoenn-Trainer-Umfrage
+  const STORAGE_KEY = "hoenn_umfrage_eintraege_v1";
+  const ERLAUBTE_STARTER = ["Geckarbor", "Flemmli", "Hydropi"];
+
+  function ladeEintraege() {
+    try {
+      const rohdaten = localStorage.getItem(STORAGE_KEY);
+      const geparst = rohdaten ? JSON.parse(rohdaten) : [];
+      return Array.isArray(geparst) ? geparst : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function speichereEintraege(eintraege) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(eintraege));
+  }
+
+  function setzeStatusMeldung(text, typ) {
+    const statusEl = document.getElementById("umfrageStatus");
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    statusEl.className = `formular-status ${typ || ""}`;
+  }
+
+  function validiereEintrag(daten) {
+    if (!daten.trainerName.trim()) {
+      return "Bitte gib einen Trainernamen ein.";
+    }
+    if (!ERLAUBTE_STARTER.includes(daten.starterWahl)) {
+      return "Bitte wähle ein gültiges Starter-Pokémon aus.";
+    }
+    if (
+      !Number.isInteger(daten.ordenAnzahl) ||
+      daten.ordenAnzahl < 0 ||
+      daten.ordenAnzahl > 8
+    ) {
+      return "Die Ordenanzahl muss eine ganze Zahl zwischen 0 und 8 sein.";
+    }
+    if (
+      Number.isNaN(daten.bewertungPunkte) ||
+      daten.bewertungPunkte < 1 ||
+      daten.bewertungPunkte > 10
+    ) {
+      return "Die Bewertung muss eine Zahl zwischen 1.0 und 10.0 sein.";
+    }
+    if (typeof daten.ligaGeschafft !== "boolean") {
+      return "Bitte gib an, ob du die Pokémon-Liga gemeistert hast.";
+    }
+    return null;
+  }
+
+  function aktualisiereUmfrageAnsicht(eintraege) {
+    const gesamtEl = document.getElementById("statGesamt");
+    const bewertungEl = document.getElementById("statBewertung");
+    const ordenEl = document.getElementById("statOrden");
+    const ligaQuoteEl = document.getElementById("statLigaQuote");
+    const verteilungEl = document.getElementById("starterVerteilungListe");
+    const listeEl = document.getElementById("eintraegeListe");
+
+    if (
+      !gesamtEl ||
+      !bewertungEl ||
+      !ordenEl ||
+      !ligaQuoteEl ||
+      !verteilungEl ||
+      !listeEl
+    ) {
+      return;
+    }
+
+    gesamtEl.textContent = String(eintraege.length);
+
+    if (eintraege.length === 0) {
+      bewertungEl.textContent = "–";
+      ordenEl.textContent = "–";
+      ligaQuoteEl.textContent = "0 %";
+    } else {
+      const summeBewertung = eintraege.reduce(
+        (acc, item) => acc + item.bewertungPunkte,
+        0,
+      );
+      const summeOrden = eintraege.reduce(
+        (acc, item) => acc + item.ordenAnzahl,
+        0,
+      );
+      const champs = eintraege.filter((item) => item.ligaGeschafft).length;
+
+      bewertungEl.textContent = (summeBewertung / eintraege.length).toFixed(1);
+      ordenEl.textContent = (summeOrden / eintraege.length).toFixed(1);
+      ligaQuoteEl.textContent = `${Math.round((champs / eintraege.length) * 100)} %`;
+    }
+
+    verteilungEl.innerHTML = "";
+    ERLAUBTE_STARTER.forEach((starter) => {
+      const anzahl = eintraege.filter(
+        (item) => item.starterWahl === starter,
+      ).length;
+      const li = document.createElement("li");
+      li.textContent = `${starter}: ${anzahl} ${anzahl === 1 ? "Eintrag" : "Einträge"}`;
+      verteilungEl.appendChild(li);
+    });
+
+    listeEl.innerHTML = "";
+    if (eintraege.length === 0) {
+      const leerLi = document.createElement("li");
+      leerLi.textContent = "Noch keine Einträge im Browser gespeichert.";
+      listeEl.appendChild(leerLi);
+      return;
+    }
+
+    [...eintraege].reverse().forEach((eintrag) => {
+      const li = document.createElement("li");
+      li.className = "eintrag-element";
+
+      const zeile = document.createElement("div");
+      zeile.textContent = `${eintrag.trainerName} · ${eintrag.starterWahl} · Orden: ${eintrag.ordenAnzahl}/8 · Note: ${eintrag.bewertungPunkte.toFixed(1)} · Liga: ${eintrag.ligaGeschafft ? "Ja" : "Nein"}`;
+      li.appendChild(zeile);
+
+      if (eintrag.lieblingsort) {
+        const notizZeile = document.createElement("div");
+        notizZeile.textContent = `Notiz: „${eintrag.lieblingsort}“`;
+        li.appendChild(notizZeile);
+      }
+
+      const zeitSpan = document.createElement("span");
+      zeitSpan.className = "eintrag-zeit";
+      const zeitFormatiert = new Date(eintrag.gespeichertAm).toLocaleString(
+        "de-DE",
+      );
+      zeitSpan.textContent = `Gespeichert: ${zeitFormatiert} (ID: ${eintrag.id})`;
+      li.appendChild(zeitSpan);
+
+      listeEl.appendChild(li);
+    });
+  }
+
+  function initialisiereUmfrage() {
+    const form = document.getElementById("hoennUmfrageForm");
+    const loeschenBtn = document.getElementById("eintraegeLoeschenBtn");
+    if (!form) return;
+
+    aktualisiereUmfrageAnsicht(ladeEintraege());
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const gewaehlterRadio = form.querySelector(
+        'input[name="ligaGeschafft"]:checked',
+      );
+      const neuerEintrag = {
+        id: `entry-${Date.now()}`,
+        gespeichertAm: new Date().toISOString(),
+        trainerName: document.getElementById("trainerName").value,
+        starterWahl: document.getElementById("starterWahl").value,
+        ordenAnzahl: Number.parseInt(
+          document.getElementById("ordenAnzahl").value,
+          10,
+        ),
+        bewertungPunkte: Number.parseFloat(
+          document.getElementById("bewertungPunkte").value,
+        ),
+        ligaGeschafft: gewaehlterRadio
+          ? gewaehlterRadio.value === "true"
+          : null,
+        lieblingsort: document.getElementById("lieblingsort").value.trim(),
+      };
+
+      const fehler = validiereEintrag(neuerEintrag);
+      if (fehler) {
+        setzeStatusMeldung(fehler, "fehler");
+        return;
+      }
+
+      const aktualisiert = [...ladeEintraege(), neuerEintrag];
+      speichereEintraege(aktualisiert);
+      aktualisiereUmfrageAnsicht(aktualisiert);
+
+      form.reset();
+      document.getElementById("ordenAnzahl").value = "0";
+      document.getElementById("bewertungPunkte").value = "8.5";
+      setzeStatusMeldung("Eintrag wurde lokal gespeichert.", "erfolg");
+    });
+
+    if (loeschenBtn) {
+      loeschenBtn.addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        aktualisiereUmfrageAnsicht([]);
+        setzeStatusMeldung("Alle lokalen Einträge wurden gelöscht.", "erfolg");
+      });
+    }
+  }
+
   const sektionen = document.querySelectorAll("main .sektion");
   const navLinks = document.querySelectorAll(".nav-link");
   const schwebenderBtn = document.getElementById("schwebenderNachObenBtn");
@@ -246,6 +439,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   erzeugeMobileStatusKarten();
   zeichneLegendenDiagramm();
+  initialisiereUmfrage();
   aktualisiereNavigation();
   window.addEventListener("scroll", aktualisiereNavigation, { passive: true });
 });

@@ -30,6 +30,7 @@
             <li><a href="#starter" class="nav-link">STARTER</a></li>
             <li><a href="#schurken" class="nav-link">SCHURKEN</a></li>
             <li><a href="#mechaniken" class="nav-link">MECHANIKEN</a></li>
+            <li><a href="#umfrage" class="nav-link">UMFRAGE</a></li>
           </ul>
         </nav>
       </div>
@@ -425,6 +426,175 @@
               type="button"
               class="btn-sekundaer btn-vorherige"
               data-ziel="schurken"
+            >
+              ↑ Vorheriger Abschnitt
+            </button>
+            <button type="button" class="btn-sekundaer btn-nach-oben">
+              ⤒ Nach oben
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Besucherbefragung / Trainer-Feedback mit clientseitiger Speicherung -->
+      <section id="umfrage" class="sektion sektion-alternativ">
+        <div class="container">
+          <h2>Hoenn-Trainer-Umfrage</h2>
+          <p class="sektion-einleitung">
+            Halte deinen Reisebericht aus Hoenn fest: Wähle deinen Starter, gib
+            deine Ordenanzahl und Gesamtbewertung an und speichere deinen
+            Eintrag lokal im Browser (Web Storage).
+          </p>
+
+          <div class="umfrage-grid">
+            <article class="umfrage-karte">
+              <h3>Neuer Trainer-Eintrag</h3>
+              <form id="hoennUmfrageForm" novalidate>
+                <div class="formular-gruppe">
+                  <label for="trainerName">Trainername *</label>
+                  <input
+                    type="text"
+                    id="trainerName"
+                    name="trainerName"
+                    placeholder="z. B. Brix oder Maike"
+                    required
+                  />
+                </div>
+
+                <div class="formular-gruppe">
+                  <label for="starterWahl">Gewähltes Starter-Pokémon *</label>
+                  <select id="starterWahl" name="starterWahl" required>
+                    <option value="" selected disabled>Bitte wählen...</option>
+                    <option value="Geckarbor">Geckarbor (Pflanze)</option>
+                    <option value="Flemmli">Flemmli (Feuer)</option>
+                    <option value="Hydropi">Hydropi (Wasser)</option>
+                  </select>
+                </div>
+
+                <div class="formular-zweispalter">
+                  <div class="formular-gruppe">
+                    <label for="ordenAnzahl">Gesammelte Orden (0–8) *</label>
+                    <input
+                      type="number"
+                      id="ordenAnzahl"
+                      name="ordenAnzahl"
+                      min="0"
+                      max="8"
+                      step="1"
+                      value="0"
+                      required
+                    />
+                  </div>
+
+                  <div class="formular-gruppe">
+                    <label for="bewertungPunkte"
+                      >Regionsbewertung (1.0–10.0) *</label
+                    >
+                    <input
+                      type="number"
+                      id="bewertungPunkte"
+                      name="bewertungPunkte"
+                      min="1"
+                      max="10"
+                      step="0.1"
+                      value="8.5"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <fieldset class="formular-gruppe">
+                  <legend>Pokémon-Liga von Hoenn gemeistert? *</legend>
+                  <div class="radio-gruppe">
+                    <label class="radio-option">
+                      <input
+                        type="radio"
+                        name="ligaGeschafft"
+                        value="true"
+                        required
+                      />
+                      <span>Ja</span>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="ligaGeschafft" value="false" />
+                      <span>Nein</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="formular-gruppe">
+                  <label for="lieblingsort"
+                    >Lieblingsort oder Notiz (optional)</label
+                  >
+                  <textarea
+                    id="lieblingsort"
+                    name="lieblingsort"
+                    rows="3"
+                    placeholder="z. B. Baumhausen City, Himmelturm, Route 119..."
+                  ></textarea>
+                </div>
+
+                <p
+                  id="umfrageStatus"
+                  class="formular-status"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+
+                <div class="formular-aktionen">
+                  <button type="submit" class="btn-primaer">
+                    Eintrag speichern
+                  </button>
+                  <button
+                    type="button"
+                    id="eintraegeLoeschenBtn"
+                    class="btn-sekundaer"
+                  >
+                    Lokale Daten löschen
+                  </button>
+                </div>
+              </form>
+            </article>
+
+            <aside class="umfrage-karte">
+              <h3>Auswertung (localStorage)</h3>
+
+              <div class="statistik-kennzahlen">
+                <div class="kennzahl-box">
+                  <span>Einträge gesamt</span>
+                  <strong id="statGesamt">0</strong>
+                </div>
+                <div class="kennzahl-box">
+                  <span>Ø Bewertung</span>
+                  <strong id="statBewertung">–</strong>
+                </div>
+                <div class="kennzahl-box">
+                  <span>Ø Orden</span>
+                  <strong id="statOrden">–</strong>
+                </div>
+                <div class="kennzahl-box">
+                  <span>Liga-Champ</span>
+                  <strong id="statLigaQuote">0 %</strong>
+                </div>
+              </div>
+
+              <div class="starter-verteilung">
+                <h4>Starter-Verteilung</h4>
+                <ul id="starterVerteilungListe" class="verteilung-liste"></ul>
+              </div>
+
+              <div class="eintraege-bereich">
+                <h4>Gespeicherte Einträge</h4>
+                <ul id="eintraegeListe" class="eintraege-liste"></ul>
+              </div>
+            </aside>
+          </div>
+
+          <div class="sektions-steuerung">
+            <button
+              type="button"
+              class="btn-sekundaer btn-vorherige"
+              data-ziel="mechaniken"
             >
               ↑ Vorheriger Abschnitt
             </button>
