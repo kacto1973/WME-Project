@@ -1,0 +1,670 @@
+/* Farbpalette (Rubin, Saphir, Smaragd) mit Kontrast auf hellem Hintergrund */
+:root {
+  --farbe-primaer: #14362c; /* Smaragdgrün für Kopf- und Fußzeile */
+  --farbe-primaer-hell: #1e4d3f; /* Aufgehelltes Smaragdgrün für Hover */
+  --farbe-hintergrund: #f4f6f8; /* Helles Grau für ruhige Lesbarkeit */
+  --farbe-sektion-alt: #e9eef2; /* Abgesetzter Sektionshintergrund */
+  --farbe-karte: #ffffff; /* Kartenfläche */
+  --farbe-text-haupt: #1a202c; /* Dunkler Text für hohen Kontrast */
+  --farbe-text-sekundaer: #4a5568; /* Sekundärtext */
+  --farbe-text-invertiert: #ffffff;
+  --farbe-pflanze: #10b981; /* Pflanzen-/Smaragdgrün */
+  --farbe-feuer: #ef4444; /* Feuer-/Rubinrot */
+  --farbe-wasser: #3b82f6; /* Wasser-/Saphirblau */
+  --farbe-akzent-nav: #34d399; /* Aktiver Navigationsakzent */
+  --farbe-rahmen: #e2e8f0;
+  --schatten-karte: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  font-size: 16px;
+}
+
+/* Systemschriftarten ohne externes Tracking */
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  background-color: var(--farbe-hintergrund);
+  color: var(--farbe-text-haupt);
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.haupt-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--farbe-primaer);
+  color: var(--farbe-text-invertiert);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.marken-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--farbe-text-invertiert);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.pokeball-icon {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(
+    to bottom,
+    var(--farbe-feuer) 46%,
+    #1a202c 46%,
+    #1a202c 54%,
+    #ffffff 54%
+  );
+  border: 2px solid #ffffff;
+  position: relative;
+}
+
+.pokeball-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  background-color: #ffffff;
+  border: 2px solid #1a202c;
+  border-radius: 50%;
+}
+
+.haupt-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.75rem;
+}
+
+.nav-link {
+  color: var(--farbe-text-invertiert);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.4rem 0.2rem;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.aktiv {
+  color: var(--farbe-akzent-nav);
+  border-bottom-color: var(--farbe-akzent-nav);
+}
+
+.menue-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--farbe-text-invertiert);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.sektion {
+  padding: 4rem 0;
+}
+
+.sektion-alternativ {
+  background-color: var(--farbe-sektion-alt);
+}
+
+.sektion-einleitung {
+  max-width: 760px;
+  margin: 0 auto 2.5rem auto;
+  text-align: center;
+  color: var(--farbe-text-sekundaer);
+  font-size: 1.05rem;
+}
+
+/* Hoenn-Karte als Start-Hintergrund */
+.hero-sektion {
+  padding: 0;
+  background-image: url("https://www.pokewiki.de/Datei:ORAS_Hoenn_Map.jpg");
+  background-size: cover;
+  background-position: center;
+  background-color: #14362c;
+  color: var(--farbe-text-invertiert);
+}
+
+.hero-overlay {
+  background-color: rgba(10, 25, 20, 0.65);
+  padding: 5.5rem 0;
+}
+
+.hero-inhalt {
+  text-align: center;
+  max-width: 820px;
+}
+
+.hero-inhalt h1 {
+  color: var(--farbe-text-invertiert);
+}
+
+.hero-text {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: #e2e8f0;
+  margin-bottom: 0;
+}
+
+.gruppen-bild-box {
+  max-width: 780px;
+  margin: 0 auto 2rem auto;
+  text-align: center;
+}
+
+.banner-bild {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: var(--schatten-karte);
+  background-color: var(--farbe-karte);
+}
+
+.starter-karten-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.pokemon-karte {
+  background-color: var(--farbe-karte);
+  border-radius: 12px;
+  box-shadow: var(--schatten-karte);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.karten-akzent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+}
+
+.typ-pflanze .karten-akzent {
+  background-color: var(--farbe-pflanze);
+}
+.typ-feuer .karten-akzent {
+  background-color: var(--farbe-feuer);
+}
+.typ-wasser .karten-akzent {
+  background-color: var(--farbe-wasser);
+}
+
+.pokemon-karte img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  margin: 0.5rem auto;
+}
+
+.typ-badge {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--farbe-text-invertiert);
+}
+
+.badge-pflanze {
+  background-color: var(--farbe-pflanze);
+}
+.badge-feuer {
+  background-color: var(--farbe-feuer);
+}
+.badge-wasser {
+  background-color: var(--farbe-wasser);
+}
+
+.tabellen-wrapper {
+  background-color: var(--farbe-karte);
+  border-radius: 12px;
+  box-shadow: var(--schatten-karte);
+  overflow-x: auto;
+  margin-bottom: 3rem;
+}
+
+.statuswerte-tabelle {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.statuswerte-tabelle th,
+.statuswerte-tabelle td {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--farbe-rahmen);
+}
+
+.statuswerte-tabelle th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--farbe-text-sekundaer);
+  background-color: #f8fafc;
+}
+
+.text-pflanze {
+  color: var(--farbe-pflanze);
+  font-weight: 700;
+}
+.text-feuer {
+  color: var(--farbe-feuer);
+  font-weight: 700;
+}
+.text-wasser {
+  color: var(--farbe-wasser);
+  font-weight: 700;
+}
+
+.mobile-ansicht {
+  display: none;
+}
+
+.mobile-stat-karte {
+  background-color: var(--farbe-karte);
+  border-radius: 12px;
+  box-shadow: var(--schatten-karte);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-left: 5px solid var(--farbe-primaer);
+}
+
+.mobile-stat-karte.border-pflanze {
+  border-left-color: var(--farbe-pflanze);
+}
+.mobile-stat-karte.border-feuer {
+  border-left-color: var(--farbe-feuer);
+}
+.mobile-stat-karte.border-wasser {
+  border-left-color: var(--farbe-wasser);
+}
+
+.mobile-stat-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.mobile-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1.25rem;
+}
+
+.stat-balken-item {
+  font-size: 0.8rem;
+}
+
+.stat-balken-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--farbe-text-sekundaer);
+  margin-bottom: 0.25rem;
+}
+
+.stat-balken-hintergrund {
+  width: 100%;
+  height: 6px;
+  background-color: var(--farbe-rahmen);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stat-balken-fuellung {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.legenden-bereich {
+  margin-top: 3.5rem;
+}
+
+.legenden-bereich h3 {
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.legenden-grid,
+.mechaniken-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.legende-karte,
+.mechanik-karte {
+  background-color: var(--farbe-karte);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--schatten-karte);
+}
+
+.legende-karte {
+  text-align: center;
+}
+
+.legende-karte img {
+  width: 110px;
+  height: 110px;
+}
+
+.basiswerte-liste {
+  list-style: none;
+  margin-top: 1rem;
+  text-align: left;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--farbe-rahmen);
+  padding-top: 0.75rem;
+}
+
+.basiswerte-liste li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.2rem 0;
+}
+
+/* Radar-Diagramm für Groudon, Kyogre und Rayquaza */
+.diagramm-box {
+  max-width: 680px;
+  margin: 2.5rem auto 0 auto;
+  background-color: var(--farbe-karte);
+  border: 1px solid var(--farbe-rahmen);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--schatten-karte);
+  text-align: center;
+}
+
+.diagramm-box h4 {
+  font-size: 1.2rem;
+  color: var(--farbe-text-sekundaer);
+  margin-bottom: 0.65rem;
+}
+
+.diagramm-legende {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.legende-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legende-item i {
+  display: inline-block;
+  width: 20px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.linie-groudon {
+  background-color: #1d5b8c;
+}
+.linie-kyogre {
+  background-color: #e67e22;
+}
+.linie-rayquaza {
+  background-color: #1e6b34;
+}
+
+#legendenRadarCanvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.schurken-vergleich {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.schurken-karte {
+  background-color: var(--farbe-karte);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: var(--schatten-karte);
+  border-top: 6px solid transparent;
+}
+
+.team-magma {
+  border-top-color: var(--farbe-feuer);
+}
+.team-aqua {
+  border-top-color: var(--farbe-wasser);
+}
+
+.team-untertitel {
+  font-weight: 600;
+  color: var(--farbe-text-sekundaer);
+  font-size: 0.95rem;
+}
+
+.video-bereich {
+  margin-top: 3rem;
+}
+
+.video-bereich h3 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.video-karte {
+  background-color: var(--farbe-karte);
+  padding: 1.25rem;
+  border-radius: 12px;
+  box-shadow: var(--schatten-karte);
+}
+
+.video-karte h4 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-link-fallback {
+  margin-top: 0.6rem;
+  margin-bottom: 0;
+  font-size: 0.85rem;
+}
+
+.video-link-fallback a {
+  color: var(--farbe-primaer);
+}
+
+.sektions-steuerung {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--farbe-rahmen);
+}
+
+.btn-sekundaer {
+  background-color: var(--farbe-karte);
+  color: var(--farbe-primaer);
+  border: 1px solid var(--farbe-primaer);
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-sekundaer:hover {
+  background-color: var(--farbe-primaer);
+  color: var(--farbe-text-invertiert);
+}
+
+.floating-top-btn {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--farbe-primaer);
+  color: var(--farbe-text-invertiert);
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+  z-index: 999;
+}
+
+.floating-top-btn.sichtbar {
+  opacity: 1;
+  visibility: visible;
+}
+
+.haupt-footer {
+  background-color: var(--farbe-primaer);
+  color: var(--farbe-text-invertiert);
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .menue-toggle {
+    display: block;
+  }
+
+  .haupt-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--farbe-primaer);
+    padding: 1rem 1.5rem;
+  }
+
+  .haupt-nav.geoeffnet {
+    display: block;
+  }
+
+  .haupt-nav ul {
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .starter-karten-grid,
+  .legenden-grid,
+  .schurken-vergleich,
+  .mechaniken-grid,
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .desktop-ansicht {
+    display: none;
+  }
+
+  .mobile-ansicht {
+    display: block;
+  }
+}

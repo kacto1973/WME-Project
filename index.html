@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokémon Hoenn-Region | WME Projektarbeit</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Kopfbereich und SPA-Navigation -->
+    <header class="haupt-header">
+      <div class="header-container">
+        <a href="#intro" class="marken-logo">
+          <span class="pokeball-icon" aria-hidden="true"></span>
+          <span>Pokémon Hoenn-Region</span>
+        </a>
+
+        <button
+          class="menue-toggle"
+          id="menueToggle"
+          aria-label="Menü öffnen"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <nav class="haupt-nav" id="hauptNav">
+          <ul>
+            <li><a href="#intro" class="nav-link aktiv">INTRO</a></li>
+            <li><a href="#starter" class="nav-link">STARTER</a></li>
+            <li><a href="#schurken" class="nav-link">SCHURKEN</a></li>
+            <li><a href="#mechaniken" class="nav-link">MECHANIKEN</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Intro-Sektion -->
+      <section id="intro" class="sektion hero-sektion">
+        <div class="hero-overlay">
+          <div class="container hero-inhalt">
+            <h1>WILLKOMMEN IN DER HOENN-REGION</h1>
+            <p class="hero-text">
+              Die Hoenn-Region ist die spannende Welt der Spiele Pokémon Rubin,
+              Saphir und Smaragd. Diese Region besteht aus vielen Inseln, weiten
+              Ozeanen, dichten Wäldern und großen Vulkanen. Du startest dein
+              Abenteuer im kleinen Dorf Wurzelheim und reist durch die ganze
+              Region. Dein großes Ziel: Der beste Pokémon-Trainer zu werden,
+              acht Orden zu sammeln und die Pokémon-Liga zu gewinnen.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Starter und Legenden -->
+      <section id="starter" class="sektion">
+        <div class="container">
+          <h2>Deine Partner</h2>
+          <p class="sektion-einleitung">
+            Zu Beginn deiner Reise wählst du dein allererstes Pokémon. Du hast
+            drei Optionen: das flinke Pflanzen-Pokémon Geckarbor, das kleine
+            Feuer-Pokémon Flemmli oder das starke Wasser-Pokémon Hydropi.
+          </p>
+
+          <div class="gruppen-bild-box">
+            <img
+              src="https://vagrantrant.com/wp-content/uploads/2015/09/iii_header.jpg"
+              alt="Hoenn-Starter Geckarbor, Flemmli und Hydropi"
+              class="banner-bild"
+            />
+          </div>
+
+          <div class="starter-karten-grid">
+            <article class="pokemon-karte typ-pflanze">
+              <div class="karten-akzent"></div>
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/252.png"
+                alt="Geckarbor"
+                loading="lazy"
+              />
+              <h3>Geckarbor</h3>
+              <span class="typ-badge badge-pflanze">Pflanze</span>
+            </article>
+
+            <article class="pokemon-karte typ-feuer">
+              <div class="karten-akzent"></div>
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/255.png"
+                alt="Flemmli"
+                loading="lazy"
+              />
+              <h3>Flemmli</h3>
+              <span class="typ-badge badge-feuer">Feuer</span>
+            </article>
+
+            <article class="pokemon-karte typ-wasser">
+              <div class="karten-akzent"></div>
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/258.png"
+                alt="Hydropi"
+                loading="lazy"
+              />
+              <h3>Hydropi</h3>
+              <span class="typ-badge badge-wasser">Wasser</span>
+            </article>
+          </div>
+
+          <div class="tabellen-wrapper desktop-ansicht">
+            <table class="statuswerte-tabelle">
+              <thead>
+                <tr>
+                  <th>POKÉMON (STARTER)</th>
+                  <th>TYP</th>
+                  <th>KP</th>
+                  <th>ANGRIFF</th>
+                  <th>VERTEIDIGUNG</th>
+                  <th>SP.-ANG.</th>
+                  <th>SP.-VERT.</th>
+                  <th>INITIATIVE</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Geckarbor</strong></td>
+                  <td class="text-pflanze">Pflanze</td>
+                  <td>40</td>
+                  <td>45</td>
+                  <td>35</td>
+                  <td>65</td>
+                  <td>55</td>
+                  <td>70</td>
+                </tr>
+                <tr>
+                  <td><strong>Flemmli</strong></td>
+                  <td class="text-feuer">Feuer</td>
+                  <td>45</td>
+                  <td>60</td>
+                  <td>40</td>
+                  <td>70</td>
+                  <td>50</td>
+                  <td>45</td>
+                </tr>
+                <tr>
+                  <td><strong>Hydropi</strong></td>
+                  <td class="text-wasser">Wasser</td>
+                  <td>50</td>
+                  <td>70</td>
+                  <td>50</td>
+                  <td>50</td>
+                  <td>50</td>
+                  <td>40</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div
+            class="mobile-stats-liste mobile-ansicht"
+            id="mobileStatsContainer"
+          ></div>
+
+          <div class="legenden-bereich">
+            <h3>Die Wetter-Legenden von Hoenn</h3>
+            <p class="sektion-einleitung">
+              In Hoenn gibt es auch sehr mächtige, legendäre Pokémon, die das
+              Wetter kontrollieren. Groudon erschafft neues Land durch extreme
+              Hitze. Kyogre vergrößert die Ozeane durch starken Regen. Der grüne
+              Drache Rayquaza lebt hoch im Himmel und ist der Einzige, der
+              Frieden zwischen Groudon und Kyogre stiften kann.
+            </p>
+
+            <div class="legenden-grid">
+              <article class="legende-karte typ-feuer">
+                <img
+                  src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/383.png"
+                  alt="Groudon"
+                  loading="lazy"
+                />
+                <h4>Groudon</h4>
+                <span class="typ-badge badge-feuer">Boden</span>
+                <ul class="basiswerte-liste">
+                  <li><span>KP:</span> <strong>100</strong></li>
+                  <li><span>Angriff:</span> <strong>150</strong></li>
+                  <li><span>Verteidigung:</span> <strong>140</strong></li>
+                  <li><span>Sp.-Angriff:</span> <strong>100</strong></li>
+                  <li><span>Sp.-Verteidigung:</span> <strong>90</strong></li>
+                  <li><span>Initiative:</span> <strong>90</strong></li>
+                </ul>
+              </article>
+
+              <article class="legende-karte typ-wasser">
+                <img
+                  src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/382.png"
+                  alt="Kyogre"
+                  loading="lazy"
+                />
+                <h4>Kyogre</h4>
+                <span class="typ-badge badge-wasser">Wasser</span>
+                <ul class="basiswerte-liste">
+                  <li><span>KP:</span> <strong>100</strong></li>
+                  <li><span>Angriff:</span> <strong>100</strong></li>
+                  <li><span>Verteidigung:</span> <strong>90</strong></li>
+                  <li><span>Sp.-Angriff:</span> <strong>150</strong></li>
+                  <li><span>Sp.-Verteidigung:</span> <strong>140</strong></li>
+                  <li><span>Initiative:</span> <strong>90</strong></li>
+                </ul>
+              </article>
+
+              <article class="legende-karte typ-pflanze">
+                <img
+                  src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/384.png"
+                  alt="Rayquaza"
+                  loading="lazy"
+                />
+                <h4>Rayquaza</h4>
+                <span class="typ-badge badge-pflanze">Drache / Flug</span>
+                <ul class="basiswerte-liste">
+                  <li><span>KP:</span> <strong>105</strong></li>
+                  <li><span>Angriff:</span> <strong>150</strong></li>
+                  <li><span>Verteidigung:</span> <strong>90</strong></li>
+                  <li><span>Sp.-Angriff:</span> <strong>150</strong></li>
+                  <li><span>Sp.-Verteidigung:</span> <strong>90</strong></li>
+                  <li><span>Initiative:</span> <strong>95</strong></li>
+                </ul>
+              </article>
+            </div>
+
+            <!-- Vergleichsdiagramm der Basiswerte (Groudon, Kyogre, Rayquaza) -->
+            <div class="diagramm-box">
+              <h4>Statuswert</h4>
+              <div class="diagramm-legende">
+                <span class="legende-item"
+                  ><i class="linie-groudon"></i> Groudon</span
+                >
+                <span class="legende-item"
+                  ><i class="linie-kyogre"></i> Kyogre</span
+                >
+                <span class="legende-item"
+                  ><i class="linie-rayquaza"></i> Rayquaza</span
+                >
+              </div>
+              <canvas
+                id="legendenRadarCanvas"
+                width="540"
+                height="360"
+                aria-label="Statuswert-Vergleichsdiagramm für Groudon, Kyogre und Rayquaza"
+              ></canvas>
+            </div>
+          </div>
+
+          <div class="sektions-steuerung">
+            <button
+              type="button"
+              class="btn-sekundaer btn-vorherige"
+              data-ziel="intro"
+            >
+              ↑ Vorheriger Abschnitt
+            </button>
+            <button type="button" class="btn-sekundaer btn-nach-oben">
+              ⤒ Nach oben
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Schurkenteams -->
+      <section id="schurken" class="sektion sektion-alternativ">
+        <div class="container">
+          <h2>Die Schurken: Team Magma und Team Aqua</h2>
+          <p class="sektion-einleitung">
+            Auf deiner Reise triffst du auf zwei gefährliche Gruppen mit
+            extremen Zielen. Beide Gruppen kämpfen gegeneinander, und du musst
+            ihre Pläne stoppen, um eine Naturkatastrophe zu verhindern.
+          </p>
+
+          <div class="gruppen-bild-box">
+            <img
+              src="https://community.bisafans.de/index.php?attachment/153070-oras-team-magma-vs-team-aqua-png/"
+              alt="Team Magma gegen Team Aqua"
+              class="banner-bild"
+            />
+          </div>
+
+          <div class="schurken-vergleich">
+            <article class="schurken-karte team-magma">
+              <h3>Team Magma</h3>
+              <p class="team-untertitel">Ziel: Erweiterung des Festlands</p>
+              <p>
+                Team Magma (in roter Kleidung) möchte das Festland vergrößern,
+                um mehr Platz für Menschen zu schaffen. Sie suchen nach Groudon.
+              </p>
+            </article>
+
+            <article class="schurken-karte team-aqua">
+              <h3>Team Aqua</h3>
+              <p class="team-untertitel">Ziel: Ausbreitung der Ozeane</p>
+              <p>
+                Team Aqua (in blauer Kleidung) möchte die Meere ausbreiten, um
+                den Pokémon mehr Lebensraum im Wasser zu geben. Sie suchen nach
+                Kyogre.
+              </p>
+            </article>
+          </div>
+
+          <div class="sektions-steuerung">
+            <button
+              type="button"
+              class="btn-sekundaer btn-vorherige"
+              data-ziel="starter"
+            >
+              ↑ Vorheriger Abschnitt
+            </button>
+            <button type="button" class="btn-sekundaer btn-nach-oben">
+              ⤒ Nach oben
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Spielmechaniken und Videos -->
+      <section id="mechaniken" class="sektion">
+        <div class="container">
+          <h2>Neue Spielmechaniken der 3. Generation</h2>
+          <p class="sektion-einleitung">
+            Diese Spiele haben das Kämpfen viel strategischer und spannender
+            gemacht. Hier sind die wichtigsten Neuerungen:
+          </p>
+
+          <div class="mechaniken-grid">
+            <article class="mechanik-karte">
+              <h3>Doppelkämpfe</h3>
+              <p>
+                Du kannst jetzt mit zwei Pokémon gleichzeitig kämpfen. In diesen
+                2-gegen-2-Kämpfen musst du Attacken klug kombinieren.
+              </p>
+            </article>
+
+            <article class="mechanik-karte">
+              <h3>Fähigkeiten (Abilities)</h3>
+              <p>
+                Jedes Pokémon hat jetzt eine besondere, automatische
+                Eigenschaft. Manche Fähigkeiten machen das Pokémon immun gegen
+                bestimmte Attacken, andere senken die Stärke des Gegners.
+              </p>
+            </article>
+
+            <article class="mechanik-karte">
+              <h3>Wesen (Natures)</h3>
+              <p>
+                Jedes Pokémon hat einen eigenen Charakter (zum Beispiel „mutig“,
+                „scheu“ oder „hart“). Das Wesen macht einen Statuswert um 10 %
+                stärker und einen anderen um 10 % schwächer.
+              </p>
+            </article>
+          </div>
+
+          <div class="video-bereich">
+            <h3>Gameplay & Erklärvideos</h3>
+            <div class="video-grid">
+              <div class="video-karte">
+                <h4>VS Tate & Liza - Pokemon Emerald</h4>
+                <div class="video-wrapper">
+                  <iframe
+                    src="https://www.youtube.com/embed/RxHWL9GJync"
+                    title="VS Tate & Liza - Pokemon Emerald"
+                    allow="
+                      accelerometer;
+                      autoplay;
+                      clipboard-write;
+                      encrypted-media;
+                      gyroscope;
+                      picture-in-picture;
+                      web-share;
+                    "
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  >
+                  </iframe>
+                </div>
+                <p class="video-link-fallback">
+                  <a
+                    href="https://www.youtube.com/watch?v=RxHWL9GJync"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Auf YouTube öffnen</a
+                  >
+                </p>
+              </div>
+
+              <div class="video-karte">
+                <h4>Pokémon Natures Explained</h4>
+                <div class="video-wrapper">
+                  <iframe
+                    src="https://www.youtube.com/embed/XI7QRsQpmkc"
+                    title="Pokémon Natures Explained"
+                    allow="
+                      accelerometer;
+                      autoplay;
+                      clipboard-write;
+                      encrypted-media;
+                      gyroscope;
+                      picture-in-picture;
+                      web-share;
+                    "
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  >
+                  </iframe>
+                </div>
+                <p class="video-link-fallback">
+                  <a
+                    href="https://www.youtube.com/watch?v=XI7QRsQpmkc"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Auf YouTube öffnen</a
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sektions-steuerung">
+            <button
+              type="button"
+              class="btn-sekundaer btn-vorherige"
+              data-ziel="schurken"
+            >
+              ↑ Vorheriger Abschnitt
+            </button>
+            <button type="button" class="btn-sekundaer btn-nach-oben">
+              ⤒ Nach oben
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="haupt-footer">
+      <div class="container">
+        <p>
+          Web- und Multimedia-Engineering (WS 2026/27) – TU Dresden | Diese
+          Website wurde mithilfe Google Geminis entwickelt
+        </p>
+      </div>
+    </footer>
+
+    <button
+      id="schwebenderNachObenBtn"
+      class="floating-top-btn"
+      aria-label="Nach oben scrollen"
+    >
+      ↑
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
